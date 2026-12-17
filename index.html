@@ -230,6 +230,7 @@
 
 
   /* ================= OPINIONES ================= */
+  [hidden]{display:none !important}
   .opiniones{margin:46px auto 0}
   .opiniones h2{font-size:24px;font-weight:700;text-align:center;letter-spacing:-.4px}
   .op-resumen{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:8px;color:var(--gris);font-size:15px}
@@ -273,6 +274,20 @@
   .op-cab b{display:block;font-size:14px}
   .op-cab small{color:var(--gris-claro);font-size:12px}
   .op-item p{font-size:14px;color:var(--gris);line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+  .op-foto-fila{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+  .btn-foto{
+    display:inline-flex;align-items:center;gap:8px;background:var(--acento-suave);color:var(--acento-osc);
+    border:1px dashed var(--acento);border-radius:12px;padding:9px 14px;font:600 14px 'DM Sans',sans-serif;cursor:pointer
+  }
+  .op-prev{position:relative;display:inline-block}
+  .op-prev img{width:84px;height:84px;object-fit:cover;border-radius:10px;display:block}
+  .op-prev button{
+    position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:0;
+    background:var(--oscuro);color:#fff;font-size:14px;line-height:24px;cursor:pointer
+  }
+  .op-trabajo{display:block;width:100%;height:190px;object-fit:cover;border-radius:12px;margin-top:10px;cursor:zoom-in}
+  .visor{position:fixed;inset:0;z-index:50;background:rgba(15,16,10,.88);display:grid;place-items:center;padding:20px;cursor:zoom-out}
+  .visor img{max-width:100%;max-height:100%;border-radius:10px}
   .op-vacio{text-align:center;color:var(--gris-claro);font-size:14px;margin-top:18px}
 
   /* ================= RESPONSIVO ================= */
@@ -422,6 +437,10 @@
       <div class="op-yo"><img id="opFoto" alt="" referrerpolicy="no-referrer"><span>Calificando como <b id="opNombre"></b></span><button type="button" id="btnSalir">Salir</button></div>
       <div class="pick" id="opPick" role="radiogroup" aria-label="Estrellas"></div>
       <textarea id="opTexto" maxlength="500" placeholder="¿Cómo te fue con tu reparación?"></textarea>
+      <div class="op-foto-fila">
+        <label class="btn-foto">📷 Agregar foto del trabajo<input type="file" id="opArchivo" accept="image/*" hidden></label>
+        <div class="op-prev" id="opPrev" hidden><img id="opPrevImg" alt="Foto del trabajo"><button type="button" id="btnQuitarFoto" aria-label="Quitar foto">×</button></div>
+      </div>
       <div class="op-fila">
         <button type="button" class="btn-pub" id="btnPublicar">Publicar opinión</button>
         <button type="button" class="btn-borrar" id="btnBorrar" hidden>Borrar mi opinión</button>
@@ -429,6 +448,7 @@
       </div>
     </div>
     <div class="op-lista" id="opLista"></div>
+    <div class="visor" id="visor" hidden><img id="visorImg" alt="Foto del trabajo"></div>
   </section>
 
   <!-- Créditos de fotos (licencias libres): iPhone - Ka Kit Pang, CC BY-SA 4.0; PC - PantheraLeo1359531, CC BY 4.0; Laptop - Ryse93, CC BY-SA 2.0; vía Wikimedia Commons -->
@@ -621,7 +641,8 @@ Total estimado: ${txt}${pend && suma ? ` (+${pend} a cotizar)` : ""}`;
   const col = collection(db, "resenas");
   const $ = id => document.getElementById(id);
 
-  let usuario = null, estrellas = 0, resenas = [];
+  let usuario = null, estrellas = 0, resenas = [], img = "";
+  const imgValida = v => typeof v === "string" && /^data:image\/(webp|jpeg);base64,/.test(v);
 
   const pintaEstrellas = n => {
     const s = document.createElement("span");
@@ -677,6 +698,11 @@ Total estimado: ${txt}${pend && suma ? ` (+${pend} a cotizar)` : ""}`;
       cab.append(quien);
       card.append(cab, pintaEstrellas(r.estrellas));
       if (r.comentario) { const t = document.createElement("p"); t.textContent = r.comentario; card.appendChild(t); }
+      if (imgValida(r.img)) {
+        const ft = document.createElement("img"); ft.className = "op-trabajo"; ft.src = r.img; ft.alt = "Foto del trabajo"; ft.loading = "lazy";
+        ft.onclick = () => { $("visorImg").src = r.img; $("visor").hidden = false; };
+        card.appendChild(ft);
+      }
       lista.appendChild(card);
     }
   }
@@ -689,6 +715,7 @@ Total estimado: ${txt}${pend && suma ? ` (+${pend} a cotizar)` : ""}`;
     if (mia && !$("opTexto").dataset.tocado) {
       estrellas = mia.estrellas; marcaPick();
       $("opTexto").value = mia.comentario || "";
+      ponFoto(imgValida(mia.img) ? mia.img : "");
     }
   }
 
@@ -721,7 +748,47 @@ Total estimado: ${txt}${pend && suma ? ` (+${pend} a cotizar)` : ""}`;
     }
   };
 
-  $("btnSalir").onclick = () => { signOut(auth); estrellas = 0; marcaPick(); $("opTexto").value = ""; delete $("opTexto").dataset.tocado; };
+  $("btnSalir").onclick = () => { signOut(auth); estrellas = 0; marcaPick(); ponFoto(""); $("opTexto").value = ""; delete $("opTexto").dataset.tocado; };
+
+  // Foto del trabajo: se achica en el celular antes de guardarla
+  function ponFoto(v) {
+    img = v;
+    $("opPrev").hidden = !v;
+    $("opPrevImg").src = v || "";
+  }
+  function achica(archivo) {
+    return new Promise((ok, mal) => {
+      const url = URL.createObjectURL(archivo);
+      const im = new Image();
+      im.onload = () => {
+        URL.revokeObjectURL(url);
+        let lado = 900, calidad = 0.75, dato = "";
+        for (let intento = 0; intento < 8; intento++) {
+          const k = Math.min(1, lado / Math.max(im.width, im.height));
+          const c = document.createElement("canvas");
+          c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+          c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+          dato = c.toDataURL("image/webp", calidad);
+          if (!dato.startsWith("data:image/webp")) dato = c.toDataURL("image/jpeg", calidad);
+          if (dato.length <= 190000) return ok(dato);
+          if (calidad > 0.5) calidad -= 0.1; else lado = Math.round(lado * 0.8);
+        }
+        mal(new Error("muy grande"));
+      };
+      im.onerror = () => { URL.revokeObjectURL(url); mal(new Error("no es imagen")); };
+      im.src = url;
+    });
+  }
+  $("opArchivo").onchange = async e => {
+    const f = e.target.files[0];
+    e.target.value = "";
+    if (!f) return;
+    $("opMsg").textContent = "Preparando foto…";
+    try { ponFoto(await achica(f)); $("opMsg").textContent = ""; $("opTexto").dataset.tocado = "1"; }
+    catch { $("opMsg").textContent = "No se pudo usar esa foto. Prueba con otra."; }
+  };
+  $("btnQuitarFoto").onclick = () => { ponFoto(""); $("opTexto").dataset.tocado = "1"; };
+  $("visor").onclick = () => { $("visor").hidden = true; };
 
   $("btnPublicar").onclick = async () => {
     if (!usuario) return;
@@ -733,6 +800,7 @@ Total estimado: ${txt}${pend && suma ? ` (+${pend} a cotizar)` : ""}`;
         foto: (usuario.photoURL || "").slice(0, 500),
         estrellas,
         comentario: $("opTexto").value.trim().slice(0, 500),
+        img,
         fecha: serverTimestamp()
       });
       delete $("opTexto").dataset.tocado;
@@ -747,7 +815,7 @@ Total estimado: ${txt}${pend && suma ? ` (+${pend} a cotizar)` : ""}`;
     if (!usuario) return;
     try {
       await deleteDoc(doc(db, "resenas", usuario.uid));
-      estrellas = 0; marcaPick(); $("opTexto").value = ""; delete $("opTexto").dataset.tocado;
+      estrellas = 0; marcaPick(); ponFoto(""); $("opTexto").value = ""; delete $("opTexto").dataset.tocado;
       $("opMsg").textContent = "Tu opinión se borró.";
     } catch (e) { $("opMsg").textContent = "No se pudo borrar."; }
   };
