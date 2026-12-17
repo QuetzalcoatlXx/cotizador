@@ -228,6 +228,53 @@
   .res-body .total{margin:16px 0 2px}
   .extra{font-size:12px;color:var(--gris);text-align:right;margin-bottom:16px;min-height:6px}
 
+
+  /* ================= OPINIONES ================= */
+  .opiniones{margin:46px auto 0}
+  .opiniones h2{font-size:24px;font-weight:700;text-align:center;letter-spacing:-.4px}
+  .op-resumen{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:8px;color:var(--gris);font-size:15px}
+  .op-resumen .prom{font-family:'Outfit',sans-serif;font-size:28px;font-weight:800;color:var(--tinta)}
+  .estrellas{color:#c9a43b;letter-spacing:1px;white-space:nowrap}
+  .estrellas .off{color:#ddd8c4}
+  .op-acc{text-align:center;margin-top:16px}
+  .btn-g{
+    display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--tinta);
+    border:1px solid var(--linea);border-radius:999px;padding:11px 20px;font:600 15px 'DM Sans',sans-serif;
+    cursor:pointer;box-shadow:var(--sombra);transition:transform .15s
+  }
+  .btn-g:hover{transform:translateY(-1px)}
+  .btn-g svg{width:18px;height:18px}
+  .op-form{max-width:560px;margin:18px auto 0;padding:20px 22px}
+  .op-yo{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--gris);margin-bottom:12px}
+  .op-yo img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+  .op-yo b{color:var(--tinta)}
+  .op-yo button{margin-left:auto;background:none;border:0;color:var(--gris);font:500 13px 'DM Sans',sans-serif;cursor:pointer;text-decoration:underline}
+  .pick{display:flex;gap:4px;margin-bottom:12px}
+  .pick button{background:none;border:0;font-size:32px;line-height:1;cursor:pointer;color:#ddd8c4;padding:0 2px}
+  .pick button.on{color:#c9a43b}
+  .op-form textarea{
+    width:100%;min-height:90px;resize:vertical;border:1px solid var(--linea);border-radius:12px;
+    padding:12px 14px;font:15px 'DM Sans',sans-serif;color:var(--tinta);background:#fbfaf6
+  }
+  .op-form textarea:focus{outline:none;border-color:var(--acento);box-shadow:0 0 0 4px var(--acento-suave)}
+  .op-fila{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+  .op-fila .btn-pub{
+    background:var(--acento);color:#fff;border:0;border-radius:12px;padding:11px 20px;
+    font:600 15px 'DM Sans',sans-serif;cursor:pointer
+  }
+  .op-fila .btn-pub:disabled{opacity:.5;cursor:default}
+  .op-fila .btn-borrar{background:none;border:0;color:#b05a5a;font:500 13px 'DM Sans',sans-serif;cursor:pointer;text-decoration:underline}
+  .op-msg{font-size:13px;color:var(--gris)}
+  .op-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:24px}
+  .op-item{padding:18px 20px}
+  .op-cab{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .op-cab img,.op-cab .ini{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}
+  .op-cab .ini{display:grid;place-items:center;background:var(--acento-suave);color:var(--acento-osc);font-weight:700}
+  .op-cab b{display:block;font-size:14px}
+  .op-cab small{color:var(--gris-claro);font-size:12px}
+  .op-item p{font-size:14px;color:var(--gris);line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+  .op-vacio{text-align:center;color:var(--gris-claro);font-size:14px;margin-top:18px}
+
   /* ================= RESPONSIVO ================= */
   @media (max-width:880px){
     .app{grid-template-columns:1fr}
@@ -359,6 +406,29 @@
       <div class="card como-item"><h3>2. Mándame mensaje</h3><p>Se abre WhatsApp con todo ya escrito. Nada más le picas a enviar.</p></div>
       <div class="card como-item"><h3>3. Lo reviso y te digo</h3><p>Checo tu equipo, te explico qué tiene y te confirmo el precio antes de meterle mano.</p></div>
     </div>
+  </section>
+
+  <!-- Opiniones -->
+  <section class="opiniones" id="opiniones">
+    <h2>Lo que dicen los clientes</h2>
+    <div class="op-resumen" id="opResumen">Cargando opiniones…</div>
+    <div class="op-acc" id="opAcc">
+      <button type="button" class="btn-g" id="btnEntrar">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+        Califícanos con tu cuenta de Google
+      </button>
+    </div>
+    <div class="card op-form" id="opForm" hidden>
+      <div class="op-yo"><img id="opFoto" alt="" referrerpolicy="no-referrer"><span>Calificando como <b id="opNombre"></b></span><button type="button" id="btnSalir">Salir</button></div>
+      <div class="pick" id="opPick" role="radiogroup" aria-label="Estrellas"></div>
+      <textarea id="opTexto" maxlength="500" placeholder="¿Cómo te fue con tu reparación?"></textarea>
+      <div class="op-fila">
+        <button type="button" class="btn-pub" id="btnPublicar">Publicar opinión</button>
+        <button type="button" class="btn-borrar" id="btnBorrar" hidden>Borrar mi opinión</button>
+        <span class="op-msg" id="opMsg"></span>
+      </div>
+    </div>
+    <div class="op-lista" id="opLista"></div>
   </section>
 
   <!-- Créditos de fotos (licencias libres): iPhone - Ka Kit Pang, CC BY-SA 4.0; PC - PantheraLeo1359531, CC BY 4.0; Laptop - Ryse93, CC BY-SA 2.0; vía Wikimedia Commons -->
@@ -530,6 +600,157 @@ Total estimado: ${txt}${pend && suma ? ` (+${pend} a cotizar)` : ""}`;
 
   $("anio").textContent = new Date().getFullYear();
   pintarTabs(); elegirEquipo(ci);
+</script>
+<!-- Opiniones con Firebase (inicio de sesión con Google) -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+  import { getFirestore, collection, doc, onSnapshot, setDoc, deleteDoc, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+  const app = initializeApp({
+    apiKey: "AIzaSyC_R-mAGNzMDIe_0QS-gESXNg2gj-i0Dfg",
+    authDomain: "bigboss-resenas.firebaseapp.com",
+    projectId: "bigboss-resenas",
+    storageBucket: "bigboss-resenas.firebasestorage.app",
+    messagingSenderId: "763898205277",
+    appId: "1:763898205277:web:d5ad7eefd3102bbc22a9b4"
+  });
+  const auth = getAuth(app);
+  auth.languageCode = "es";
+  const db = getFirestore(app);
+  const col = collection(db, "resenas");
+  const $ = id => document.getElementById(id);
+
+  let usuario = null, estrellas = 0, resenas = [];
+
+  const pintaEstrellas = n => {
+    const s = document.createElement("span");
+    s.className = "estrellas";
+    for (let i = 1; i <= 5; i++) {
+      const e = document.createElement("span");
+      e.textContent = "★";
+      if (i > n) e.className = "off";
+      s.appendChild(e);
+    }
+    return s;
+  };
+
+  // Selector de estrellas
+  for (let i = 1; i <= 5; i++) {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = "★"; b.setAttribute("aria-label", i + " estrellas");
+    b.onclick = () => { estrellas = i; marcaPick(); };
+    $("opPick").appendChild(b);
+  }
+  const marcaPick = () => [...$("opPick").children].forEach((b, i) => b.classList.toggle("on", i < estrellas));
+
+  const fecha = ts => ts && ts.toDate ? ts.toDate().toLocaleDateString("es-MX", { day: "numeric", month: "short", year: "numeric" }) : "ahora";
+
+  function render() {
+    const lista = $("opLista");
+    lista.replaceChildren();
+    const res = $("opResumen");
+    res.replaceChildren();
+    if (!resenas.length) {
+      res.textContent = "Todavía no hay opiniones. ¡Sé el primero!";
+      return;
+    }
+    const prom = resenas.reduce((a, r) => a + r.estrellas, 0) / resenas.length;
+    const p = document.createElement("span"); p.className = "prom"; p.textContent = prom.toFixed(1);
+    const c = document.createElement("span"); c.textContent = resenas.length + (resenas.length === 1 ? " opinión" : " opiniones");
+    res.append(p, pintaEstrellas(Math.round(prom)), c);
+
+    for (const r of resenas) {
+      const card = document.createElement("div"); card.className = "card op-item";
+      const cab = document.createElement("div"); cab.className = "op-cab";
+      if (r.foto) {
+        const img = document.createElement("img"); img.src = r.foto; img.alt = ""; img.referrerPolicy = "no-referrer"; img.loading = "lazy";
+        cab.appendChild(img);
+      } else {
+        const ini = document.createElement("span"); ini.className = "ini"; ini.textContent = (r.nombre || "?").charAt(0).toUpperCase();
+        cab.appendChild(ini);
+      }
+      const quien = document.createElement("div");
+      const n = document.createElement("b"); n.textContent = r.nombre || "Cliente";
+      const f = document.createElement("small"); f.textContent = fecha(r.fecha);
+      quien.append(n, f);
+      cab.append(quien);
+      card.append(cab, pintaEstrellas(r.estrellas));
+      if (r.comentario) { const t = document.createElement("p"); t.textContent = r.comentario; card.appendChild(t); }
+      lista.appendChild(card);
+    }
+  }
+
+  function llenaMiResena() {
+    if (!usuario) return;
+    const mia = resenas.find(r => r.id === usuario.uid);
+    $("btnBorrar").hidden = !mia;
+    $("btnPublicar").textContent = mia ? "Actualizar opinión" : "Publicar opinión";
+    if (mia && !$("opTexto").dataset.tocado) {
+      estrellas = mia.estrellas; marcaPick();
+      $("opTexto").value = mia.comentario || "";
+    }
+  }
+
+  onSnapshot(query(col, orderBy("fecha", "desc")), snap => {
+    resenas = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(r => r.estrellas >= 1);
+    render(); llenaMiResena();
+  }, () => { $("opResumen").textContent = "No se pudieron cargar las opiniones."; });
+
+  onAuthStateChanged(auth, u => {
+    usuario = u;
+    $("opAcc").hidden = !!u;
+    $("opForm").hidden = !u;
+    if (u) {
+      $("opNombre").textContent = u.displayName || "tu cuenta";
+      $("opFoto").src = u.photoURL || "";
+      $("opFoto").hidden = !u.photoURL;
+      llenaMiResena();
+    }
+  });
+
+  $("opTexto").addEventListener("input", e => { e.target.dataset.tocado = "1"; });
+
+  $("btnEntrar").onclick = async () => {
+    const prov = new GoogleAuthProvider();
+    prov.setCustomParameters({ prompt: "select_account" });
+    try { await signInWithPopup(auth, prov); }
+    catch (e) {
+      if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") signInWithRedirect(auth, prov);
+      else if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") alert("No se pudo iniciar sesión. Intenta de nuevo.");
+    }
+  };
+
+  $("btnSalir").onclick = () => { signOut(auth); estrellas = 0; marcaPick(); $("opTexto").value = ""; delete $("opTexto").dataset.tocado; };
+
+  $("btnPublicar").onclick = async () => {
+    if (!usuario) return;
+    if (!estrellas) { $("opMsg").textContent = "Elige de 1 a 5 estrellas."; return; }
+    $("btnPublicar").disabled = true; $("opMsg").textContent = "Guardando…";
+    try {
+      await setDoc(doc(db, "resenas", usuario.uid), {
+        nombre: (usuario.displayName || "Cliente").slice(0, 80),
+        foto: (usuario.photoURL || "").slice(0, 500),
+        estrellas,
+        comentario: $("opTexto").value.trim().slice(0, 500),
+        fecha: serverTimestamp()
+      });
+      delete $("opTexto").dataset.tocado;
+      $("opMsg").textContent = "¡Gracias por tu opinión!";
+    } catch (e) {
+      $("opMsg").textContent = "No se pudo guardar. Intenta de nuevo.";
+    }
+    $("btnPublicar").disabled = false;
+  };
+
+  $("btnBorrar").onclick = async () => {
+    if (!usuario) return;
+    try {
+      await deleteDoc(doc(db, "resenas", usuario.uid));
+      estrellas = 0; marcaPick(); $("opTexto").value = ""; delete $("opTexto").dataset.tocado;
+      $("opMsg").textContent = "Tu opinión se borró.";
+    } catch (e) { $("opMsg").textContent = "No se pudo borrar."; }
+  };
 </script>
 </body>
 </html>
